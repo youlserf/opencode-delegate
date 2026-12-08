@@ -1,0 +1,5 @@
+interface:
+  display_name: "opencode-delegate"
+  short_description: "Bounded, gated, metered delegation to the OpenCode CLI."
+policy:
+  allow_implicit_invocation: false

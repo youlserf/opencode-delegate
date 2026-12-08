@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "opencode-delegate job result",
+  "description": "The deterministic single-line JSON object printed by `run` and `status`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "job",
+    "status",
+    "exit",
+    "attempts",
+    "wall_seconds",
+    "stream_bytes",
+    "artifact_chars",
+    "tokens",
+    "steps",
+    "tool_calls",
+    "cost",
+    "model",
+    "driver",
+    "gate",
+    "scope",
+    "diff_summary",
+    "result_path",
+    "result_full_path",
+    "truncated"
+  ],
+  "properties": {
+    "job": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "running",
+        "ok",
+        "failed",
+        "timeout",
+        "cancelled",
+        "gate_failed",
+        "scope_violation",
+        "recursion_blocked",
+        "error"
+      ]
+    },
+    "exit": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "wall_seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "stream_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "artifact_chars": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input", "output", "cached", "reasoning"],
+      "properties": {
+        "input": {"type": "integer", "minimum": 0},
+        "output": {"type": "integer", "minimum": 0},
+        "cached": {"type": "integer", "minimum": 0},
+        "reasoning": {"type": "integer", "minimum": 0}
+      }
+    },
+    "steps": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "tool_calls": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cost": {
+      "type": "number",
+      "minimum": 0
+    },
+    "model": {
+      "type": "string"
+    },
+    "driver": {
+      "type": "string"
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "exit_code", "log_path"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["pass", "fail", "error", "skipped"]
+        },
+        "exit_code": {
+          "type": ["integer", "null"]
+        },
+        "log_path": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ok", "changed_files", "violations"],
+      "properties": {
+        "ok": {"type": "boolean"},
+        "changed_files": {
+          "type": "array",
+          "items": {"type": "string"},
+          "uniqueItems": true
+        },
+        "violations": {
+          "type": "array",
+          "items": {"type": "string"},
+          "uniqueItems": true
+        }
+      }
+    },
+    "diff_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["files_changed", "insertions", "deletions"],
+      "properties": {
+        "files_changed": {"type": "integer", "minimum": 0},
+        "insertions": {"type": "integer", "minimum": 0},
+        "deletions": {"type": "integer", "minimum": 0}
+      }
+    },
+    "result_path": {
+      "type": ["string", "null"]
+    },
+    "result_full_path": {
+      "type": ["string", "null"]
+    },
+    "truncated": {
+      "type": "boolean"
+    },
+    "message": {
+      "type": ["string", "null"]
+    }
+  }
+}

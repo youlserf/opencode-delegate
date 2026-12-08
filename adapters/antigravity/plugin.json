@@ -1,0 +1,11 @@
+{
+  "name": "opencode-delegate",
+  "displayName": "OpenCode Delegate",
+  "description": "Bounded, gated, metered delegation to the OpenCode CLI with path scope checks, lossless artifacts, and compact token metering.",
+  "version": "0.1.0",
+  "suggestedPrompts": [
+    "Run opencode-delegate doctor and check local OpenCode setup",
+    "Delegate a scoped refactor with opencode-delegate --gate and --allow-paths",
+    "Show opencode-delegate ledger token savings and recent job status"
+  ]
+}

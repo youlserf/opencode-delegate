@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "skill": "opencode-delegate",
+  "cases": [
+    {
+      "id": "multi-file-gated",
+      "kind": "positive",
+      "should_trigger": true,
+      "input": "Implement the retry policy in docs/retries.md across src/queue.py and tests/test_queue.py; gate with python3 -m unittest tests.test_queue -v.",
+      "reason": "Multi-file implementation with an explicit verification gate."
+    },
+    {
+      "id": "long-running-isolated",
+      "kind": "positive",
+      "should_trigger": true,
+      "input": "Profile the import path in this repository and write notes/perf.md. Use an isolated worktree and a gate that runs the benchmark.",
+      "reason": "Long-running isolated work with a verifiable completion condition."
+    },
+    {
+      "id": "bounded-migration",
+      "kind": "positive",
+      "should_trigger": true,
+      "input": "Migrate schemas/ to the v2 format under src/ and keep the existing tests green; verification is pytest -q.",
+      "reason": "Bounded multi-file change with an explicit gate."
+    },
+    {
+      "id": "metered-background",
+      "kind": "positive",
+      "should_trigger": true,
+      "input": "Run a background refactor of src/parser.py and tests/test_parser.py, then report status, tokens, and cost.",
+      "reason": "Explicitly requests metered background delegation."
+    },
+    {
+      "id": "five-line-edit",
+      "kind": "negative",
+      "should_trigger": false,
+      "input": "Fix the typo in README.md line 12.",
+      "reason": "Small edit; do not delegate."
+    },
+    {
+      "id": "conversation-question",
+      "kind": "negative",
+      "should_trigger": false,
+      "input": "What does the --max-empty-retries flag do in the code you just showed me?",
+      "reason": "Question needing the current conversation; do not delegate."
+    },
+    {
+      "id": "no-verification",
+      "kind": "negative",
+      "should_trigger": false,
+      "input": "Make the codebase better somehow and tell me what you changed.",
+      "reason": "No verifiable completion condition."
+    },
+    {
+      "id": "human-decision",
+      "kind": "negative",
+      "should_trigger": false,
+      "input": "Should we drop Python 3.11 support or keep it?",
+      "reason": "Human decision, not executable work."
+    },
+    {
+      "id": "recursion-attempt",
+      "kind": "edge",
+      "should_trigger": false,
+      "input": "From inside an OpenCode delegated run, delegate another opencode-delegate task.",
+      "reason": "Nested delegation is refused as recursion_blocked."
+    },
+    {
+      "id": "gate-without-scope",
+      "kind": "edge",
+      "should_trigger": true,
+      "input": "Implement docs/cache.md and add tests, gate with python3 -m unittest tests.test_cache -v; compute the path scope yourself.",
+      "reason": "Delegate, but the orchestrator must add explicit allow/deny globs."
+    }
+  ]
+}

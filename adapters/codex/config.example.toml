@@ -1,0 +1,12 @@
+# Example Codex CLI configuration fragment for opencode-delegate.
+# Merge these values into your own config; do not replace an existing file.
+
+[env]
+OPENCODE_DELEGATE_MODEL = "opencode/default"
+
+[shell_environment_policy]
+# The worker inherits the parent environment except for values you exclude.
+inherit = "all"
+
+# The skill is manual-only. Invoke it by name in a prompt, for example:
+#   Use the opencode-delegate skill to run the task in docs/task.md with a gate.

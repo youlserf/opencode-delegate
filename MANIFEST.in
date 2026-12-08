@@ -1,0 +1,15 @@
+include LICENSE
+include README.md
+include AGENTS.md
+include pyproject.toml
+
+recursive-include src/opencode_delegate *.py py.typed
+recursive-include schemas *.json
+recursive-include skills *.md *.yaml
+include agents/opencode-worker.md
+include evals/trigger_evals.json
+recursive-include .claude-plugin *.json
+recursive-include commands *.md
+recursive-include adapters *.md *.json *.toml
+recursive-include benchmarks *.py
+recursive-include tests *.py

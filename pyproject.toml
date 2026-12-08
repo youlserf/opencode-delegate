@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opencode-delegate"
+version = "0.1.0"
+description = "Bounded, gated, metered delegation to the OpenCode CLI from any coding agent."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "opencode-delegate contributors" }]
+keywords = ["opencode", "agents", "delegation", "cli", "ai", "orchestration"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Build Tools",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.scripts]
+oc-exec = "opencode_delegate.cli:main"
+opencode-delegate = "opencode_delegate.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+opencode_delegate = ["py.typed"]
+
+[tool.setuptools.data-files]
+"share/opencode-delegate" = ["README.md"]
+"share/opencode-delegate/.claude-plugin" = [".claude-plugin/plugin.json", ".claude-plugin/marketplace.json"]
+"share/opencode-delegate/commands" = ["commands/run.md", "commands/status.md", "commands/result.md", "commands/cancel.md", "commands/doctor.md"]
+"share/opencode-delegate/agents" = ["agents/opencode-worker.md"]
+"share/opencode-delegate/evals" = ["evals/trigger_evals.json"]
+"share/opencode-delegate/skills/opencode-delegate" = ["skills/opencode-delegate/SKILL.md"]
+"share/opencode-delegate/skills/opencode-delegate/references" = ["skills/opencode-delegate/references/drivers.md", "skills/opencode-delegate/references/cli-reference.md"]
+"share/opencode-delegate/skills/opencode-delegate/agents" = ["skills/opencode-delegate/agents/openai.yaml"]
+"share/opencode-delegate/schemas" = ["schemas/job-result.schema.json"]
+"share/opencode-delegate/adapters/claude-code" = ["adapters/claude-code/README.md", "adapters/claude-code/settings.example.json"]
+"share/opencode-delegate/adapters/codex" = ["adapters/codex/README.md", "adapters/codex/config.example.toml"]
+"share/opencode-delegate/adapters/gemini-cli" = ["adapters/gemini-cli/README.md", "adapters/gemini-cli/settings.example.json"]
+"share/opencode-delegate/adapters/antigravity" = ["adapters/antigravity/README.md", "adapters/antigravity/config.example.json", "adapters/antigravity/plugin.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

@@ -1,0 +1,7 @@
+{
+  "name": "opencode-delegate",
+  "version": "0.1.0",
+  "description": "Bounded, gated, metered delegation to the OpenCode CLI with compact JSONL metering, path scope checks, and headless gates.",
+  "license": "MIT",
+  "keywords": ["opencode", "delegation", "cli", "gates", "metering", "token-efficiency"]
+}

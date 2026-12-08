@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(opencode-delegate:*)",
+      "Bash(oc-exec:*)"
+    ]
+  },
+  "env": {
+    "OPENCODE_DELEGATE_MODEL": "opencode/default"
+  }
+}

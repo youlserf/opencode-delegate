@@ -1,0 +1,12 @@
+{
+  "env": {
+    "OPENCODE_DELEGATE_MODEL": "opencode/default",
+    "OPENCODE_DELEGATE_DRIVER": "antigravity"
+  },
+  "skills": {
+    "opencode-delegate": {
+      "autoInvoke": false,
+      "explicitOnly": true
+    }
+  }
+}
